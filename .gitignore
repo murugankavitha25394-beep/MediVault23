@@ -1,0 +1,37 @@
+# Python / Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+.venv-1/
+*.egg-info/
+
+# Environment & Secrets (NEVER commit real credentials)
+.env
+backend/.env
+user/.env
+admin/.env
+
+# Local Databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Node / Frontend Builds
+node_modules/
+user/node_modules/
+admin/node_modules/
+dist/
+user/dist/
+admin/dist/
+
+# Logs & OS / IDE files
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/
+.env.*
