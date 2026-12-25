@@ -39,6 +39,7 @@ import {
 import UserManagementPage from './components/pages/UserManagementPage.jsx';
 import './style.css';
 import ActivityCalendar from './components/ActivityCalendar.jsx';
+import HeroCarousel from './components/HeroCarousel.jsx';
 import { applySavedTheme } from './components/ThemeControls.jsx';
 import { PHOTO, medImage, onImgError } from './media.js';
 
@@ -252,6 +253,8 @@ function DashboardView({ user, dashboard, loading, onRefresh, navigate, medicine
           </button>
         ))}
       </div>
+
+      <HeroCarousel />
 
       <ActivityCalendar events={[
         ...orders.map((o) => ({ at: o.created_at, title: `Order #${o.id} · ${o.customer_name}`, sub: `${money(o.amount)} · ${o.status}`, onClick: () => navigate('/orders') })),
@@ -915,19 +918,4 @@ function ProfileView({ user, setUser }) {
               autoComplete="new-password"
             />
             <button type="submit" className="btn-primary" disabled={pwSaving}>
-              {pwSaving ? <><Loader2 size={16} className="spin" /> Updating...</> : <><KeyRound size={16} /> Update Password</>}
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-createRoot(document.getElementById('root')).render(
-  <BrowserRouter>
-    <ToastProvider>
-      <App />
-    </ToastProvider>
-  </BrowserRouter>
-);
+              {pwSaving ? <><Loader2 size={16} className="spin" /> Updating...</> :
